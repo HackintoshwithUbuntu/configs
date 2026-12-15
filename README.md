@@ -18,4 +18,6 @@ While I didn't find it so hard to get used to something new, there is nothing wo
 
 There are also things like bypassing mouse reporting: `Fn`+drag on the built-in Terminal.app, `Option`+drag on iTerm2 and `shift`+drag everywhere else. I was not going to memorise app-specific shortcuts that broke the established standards.
 
+Given the ubiquity of MacOS for developers it is astonishing that there are no / so few terminals that use linux shortcuts, offer tabs/multiplexing and don't look ugly out of the box.
+
 With this, we end up here. Adjusting (or ruining as some would say) MacOS so that it works with the shortcuts used by other Operating Systems.
