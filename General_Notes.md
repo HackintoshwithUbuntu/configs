@@ -1,0 +1,107 @@
+## General Things
+- Open System Settings → Keyboard → Keyboard Shortcuts… → Mission Control, uncheck ctrl+arrow
+- I generally liked ghostty in my testing, couldn't test iterm2 as its macos only. Others had little things that annoyed me, though the electron editors were nice (but slow)
+
+## Iterm2
+- Not sure, iterm itself looks good, tmux integration, seemingly sane shortcuts, if the below things work it could be a winner
+- Fix the Alt key: Go to Settings → Profiles → Keys → General and set Left Option Key to Esc+.
+- Stop Home/End from scrolling the window: In the same Keys → General pane, uncheck "Page up, page down, home and end scroll outside interactive apps" (or add custom mappings under Key Mappings for Home → Send Hex Code 0x01 and End → 0x05).
+- Add Ctrl+Shift+C / Ctrl+Shift+V: Under Settings → Profiles → Keys → Key Mappings, click +, record Ctrl+Shift+C, set Action to Select Menu Item..., and enter Copy (repeat with Ctrl+Shift+V for Paste)
+
+## Wezterm
+- Hopefully looks ok on mac
+- Lua extensions
+- Not sure if on mac linux copy/paste is binded by default
+- Probably also need the option as left fix
+
+## Kitty
+- Copy paste mapped to linux versions out of the box
+- Why is vertical tabs so much harder than it should be
+- macos_option_as_alt left
+
+# Alacritty
+- Notes similar to kitty but it lacks its own tabs (they say just use tmux)
+
+## Ghostty 
+- Has issues with home/end in apps like tmux or vim, due to how apple translates home/end at some function level
+- AI said this would fix but I doubt it
+```
+keybind = home=text:\x1b[H
+keybind = end=text:\x1b[F
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = ctrl+shift+t=new_tab
+keybind = ctrl+shift+w=close_surface
+```
+
+## Others
+- Others tested: hyper by vercel (ok was unmaintained now), contour terminal (seemed quite vim keybind focussed), rioterm
+
+## zshrc
+```bash
+# Keep standard Emacs-style line editing even if $EDITOR is set to vim/nvim
+bindkey -e
+
+# Home / End (covers normal mode, application mode, and legacy/rxvt codes)
+bindkey '^[[H'  beginning-of-line
+bindkey '^[OH'  beginning-of-line
+bindkey '^[[1~' beginning-of-line
+
+bindkey '^[[F'  end-of-line
+bindkey '^[OF'  end-of-line
+bindkey '^[[4~' end-of-line
+
+# Delete / Insert
+bindkey '^[[3~' delete-char
+bindkey '^[[2~' overwrite-mode
+
+# Ctrl+Left / Ctrl+Right (xterm standard + Terminal.app fallback)
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+bindkey '^[[5D'   backward-word
+bindkey '^[[5C'   forward-word
+
+# Ctrl+Delete (delete word forward)
+bindkey '^[[3;5~' kill-word
+
+# Optional: Option+Left / Option+Right (handy when using the Mac's built-in keyboard)
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
+```
+
+## VS Code
+- Use https://marketplace.visualstudio.com/items?itemName=smcpeak.default-keys-windows
+To get ctrl+left/right to work in terminal
+```json
+[
+  {
+    "key":     "ctrl+left",
+    "command": "workbench.action.terminal.sendSequence",
+    "args":    { "text": "\u001bb" },
+    "when":    "terminalFocus"
+  },
+  {
+    "key":     "ctrl+right",
+    "command": "workbench.action.terminal.sendSequence",
+    "args":    { "text": "\u001bf" },
+    "when":    "terminalFocus"
+  },
+]
+```
+Home and end in terminal (may need some adjustment or not need at all)
+```json
+[
+  {
+    "key":     "home",
+    "command": "workbench.action.terminal.sendSequence",
+    "args":    { "text": "\u0001" },
+    "when":    "terminalFocus"
+  },
+  {
+    "key":     "end",
+    "command": "workbench.action.terminal.sendSequence",
+    "args":    { "text": "\u0005" },
+    "when":    "terminalFocus"
+  }
+]
+```
