@@ -105,3 +105,5 @@ Home and end in terminal (may need some adjustment or not need at all)
   }
 ]
 ```
+## Others tested
+Contour, Konsole, Rio, Tabby, Hyper by Vercel
