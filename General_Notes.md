@@ -6,7 +6,13 @@
 - Not sure, iterm itself looks good, tmux integration, seemingly sane shortcuts, if the below things work it could be a winner
 - Fix the Alt key: Go to Settings → Profiles → Keys → General and set Left Option Key to Esc+.
 - Stop Home/End from scrolling the window: In the same Keys → General pane, uncheck "Page up, page down, home and end scroll outside interactive apps" (or add custom mappings under Key Mappings for Home → Send Hex Code 0x01 and End → 0x05).
-- Add Ctrl+Shift+C / Ctrl+Shift+V: Under Settings → Profiles → Keys → Key Mappings, click +, record Ctrl+Shift+C, set Action to Select Menu Item..., and enter Copy (repeat with Ctrl+Shift+V for Paste)
+- Add Ctrl+Shift+C / Ctrl+Shift+V: Under Settings → Profiles → Keys → Key Bindings, click +, record Ctrl+Shift+C, set Action to Select Menu Item..., and enter Copy (repeat with Ctrl+Shift+V for Paste)
+#### Notes from docker-osx
+- `plutil -p ~/Library/Preferences/com.googlecode.iterm2.plist` to view config
+- Transparency controls in Settings → Profiles → Window
+- Above notes seem good, just change to dark mode. I mostly liked bar below point
+- Iterm won't let you bypass the mouse reporting with shift, you must use option (alt on windows keyboard)
+  - Not ideal, but given it seems go be good enough everywhere else I can live with it (just add config to this repo)
 
 ## Wezterm
 - Hopefully looks ok on mac
@@ -24,7 +30,7 @@
 
 ## Ghostty 
 - Has issues with home/end in apps like tmux or vim, due to how apple translates home/end at some function level
-- AI said this would fix but I doubt it
+- AI said this would fix but I doubt it (untested as wasn't working in my vm - no metal as we don't have gpu)
 ```
 keybind = home=text:\x1b[H
 keybind = end=text:\x1b[F
@@ -35,7 +41,11 @@ keybind = ctrl+shift+w=close_surface
 ```
 
 ## Others
-- Others tested: hyper by vercel (ok was unmaintained now), contour terminal (seemed quite vim keybind focussed), rioterm
+- Contour (seemed vim focussed)  
+- Rio
+- Tabby
+- Hyper by Vercel (ok now unmaintained)
+- Konsole (it actually does have mac builds, use KDE CDN cii-builds link)
 
 ## zshrc
 ```bash
@@ -60,6 +70,9 @@ bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
 bindkey '^[[5D'   backward-word
 bindkey '^[[5C'   forward-word
+# So that doesn't jump over paths
+autoload -U select-word-style
+select-word-style bash
 
 # Ctrl+Delete (delete word forward)
 bindkey '^[[3;5~' kill-word
@@ -105,5 +118,4 @@ Home and end in terminal (may need some adjustment or not need at all)
   }
 ]
 ```
-## Others tested
-Contour, Konsole, Rio, Tabby, Hyper by Vercel
+
