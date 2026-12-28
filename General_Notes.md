@@ -121,3 +121,4 @@ Home and end in terminal (may need some adjustment or not need at all)
 
 ## Linux stuff
 - On first install zsh tries to set itself up but bash can export the `$FPATH` env variable, instead to start zsh the first time use `env -u FPATH zsh`
+- Starship tries to be minimal in what is included out of the box. P10k runs a git daemon in the background so can show you things like git stash count and wip commits, starship does not and requires you to make a custom module for it. Custom modules also slow down starship
