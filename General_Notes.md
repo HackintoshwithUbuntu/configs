@@ -119,3 +119,5 @@ Home and end in terminal (may need some adjustment or not need at all)
 ]
 ```
 
+## Linux stuff
+- On first install zsh tries to set itself up but bash can export the `$FPATH` env variable, instead to start zsh the first time use `env -u FPATH zsh`
