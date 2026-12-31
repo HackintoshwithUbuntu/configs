@@ -123,3 +123,70 @@ Home and end in terminal (may need some adjustment or not need at all)
 - On first install zsh tries to set itself up but bash can export the `$FPATH` env variable, instead to start zsh the first time use `env -u FPATH zsh`
 - Starship tries to be minimal in what is included out of the box. P10k runs a git daemon in the background so can show you things like git stash count and wip commits, starship does not and requires you to make a custom module for it. Custom modules also slow down starship
 - Konsole with zsh helps to disable Profile Settings -> General -> Semantic Integration -> Alternating bars to remove annoying bars [src](https://www.reddit.com/r/kde/comments/196ovc9/what_are_these_bars_on_the_left_of_some_prompts/)
+- The starship git information is much weaker than p10k, mostly because starship runs `git status` and other commands each time you run a prompt while p10k has its own background daemon constantly updating. This also means that upgrading starship to match p10k can introduce lag on large repos if git status is slow, I have included a config that matches the git stuff but in line with sticking with defaults, if wanting to use starship just stick with the defaults it gives. Wip is a custom module as starship doesn't have a native way to do it
+```toml
+# Optional: clean p10k-style layout
+# (Remove modules you don't want, or keep $all to preserve defaults)
+format = """
+$directory\
+$git_branch\
+$git_commit\
+${custom.git_wip}\
+$git_state\
+$git_status\
+$git_metrics\
+$all\
+$character"""
+
+[git_branch]
+symbol = ''              # or '\uf126 ' if you use a Nerd Font
+style = 'green'
+only_attached = true     # Let git_commit handle detached HEAD with @hash
+truncation_length = 32   # Matches p10k's branch shortening
+truncation_symbol = '…'
+# Note: adding (:$remote_branch) will show `main:main` when names match
+format = '[$symbol$branch]($style) '
+
+[git_commit]
+commit_hash_length = 8
+only_detached = true
+tag_disabled = false
+tag_symbol = '#'
+style = 'green'
+format = '[@$hash$tag]($style) '
+
+[git_state]
+style = 'bold red'
+format = '([$state( $progress_current/$progress_total)]($style) )'
+rebase = 'rebase'
+merge = 'merge'
+revert = 'revert'
+cherry_pick = 'cherry-pick'
+bisect = 'bisect'
+am = 'am'
+am_or_rebase = 'am/rebase'
+
+[git_status]
+# Matches p10k's order: behind/ahead, stash, conflict, staged, unstaged, untracked
+format = '($ahead_behind$stashed$conflicted$staged$modified$deleted$renamed$typechanged$untracked)'
+up_to_date = ''
+behind = '[⇣${count}](green) '
+ahead = '[⇡${count}](green) '
+diverged = '[⇣${behind_count}⇡${ahead_count}](green) '
+stashed = '[*${count}](green) '
+conflicted = '[~${count}](bold red) '
+staged = '[+${count}](yellow) '
+modified = '[!${count}](yellow) '
+deleted = '[✘${count}](yellow) '
+renamed = '[»${count}](yellow) '
+typechanged = '[⇄${count}](yellow) '
+untracked = '[?${count}](blue) '
+
+[custom.git_wip]
+# Overhead is minimal as only scans last commit, also the text is very small so -i isn't an issue
+require_repo = true
+when = '''git show -s --format=%s HEAD 2>/dev/null | grep -Eiq '(^|[^[:alnum:]])(wip|WIP)([^[:alnum:]]|$)' '''
+symbol = 'wip'
+style = 'yellow'   # or '178' for p10k's exact yellow
+format = '[$symbol]($style) '
+```
